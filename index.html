@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Login Form</title>
+    <style>
+        /* Page layout styling */
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: linear-gradient(135deg, #e0f2fe, #dbeafe);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        /* Main card container */
+        .container {
+            width: 100%;
+            max-width: 460px;
+            background: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+            padding: 32px;
+        }
+
+        h1 {
+            margin-top: 0;
+            margin-bottom: 8px;
+            text-align: center;
+            color: #1e3a8a;
+            font-size: 28px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #475569;
+            margin-bottom: 24px;
+        }
+
+        /* Form field wrapper */
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            color: #1f2937;
+        }
+
+        input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 15px;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+        }
+
+        /* Invalid input state */
+        input.invalid {
+            border-color: #dc2626;
+            background-color: #fef2f2;
+        }
+
+        /* Error message styling */
+        .error-message {
+            display: none;
+            color: #dc2626;
+            font-size: 13px;
+            margin-top: 6px;
+        }
+
+        /* Submit button styling */
+        button {
+            width: 100%;
+            border: none;
+            border-radius: 10px;
+            padding: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            background: #2563eb;
+            color: #ffffff;
+            transition: background 0.2s ease;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        /* Hidden utility class */
+        .hidden {
+            display: none;
+        }
+
+        /* Success message styling */
+        .success-box {
+            text-align: center;
+            padding: 24px 12px;
+        }
+
+        .success-box h2 {
+            color: #166534;
+            margin-bottom: 10px;
+        }
+
+        .success-box p {
+            color: #374151;
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- Form section shown by default -->
+    <div id="formSection">
+        <h1>Student Login</h1>
+        <p class="subtitle">Enter your details to continue</p>
+
+        <form id="studentForm" novalidate>
+            <!-- First Name field -->
+            <div class="form-group">
+                <label for="firstName">First Name</label>
+                <input type="text" id="firstName" name="firstName" placeholder="Enter your first name" />
+                <p class="error-message" id="firstNameError">Please enter a valid first name.</p>
+            </div>
+
+            <!-- Last Name field -->
+            <div class="form-group">
+                <label for="lastName">Last Name</label>
+                <input type="text" id="lastName" name="lastName" placeholder="Enter your last name" />
+                <p class="error-message" id="lastNameError">Please enter a valid last name.</p>
+            </div>
+
+            <!-- Email field -->
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="Enter your email" />
+                <p class="error-message" id="emailError">Please enter a valid email address.</p>
+            </div>
+
+            <!-- Password field -->
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="Enter your password" />
+                <p class="error-message" id="passwordError">Password must be at least 8 characters long.</p>
+            </div>
+
+            <!-- Student ID field -->
+            <div class="form-group">
+                <label for="studentId">Student ID</label>
+                <input type="text" id="studentId" name="studentId" placeholder="Enter your student ID" />
+                <p class="error-message" id="studentIdError">Student ID must contain 6 to 10 digits.</p>
+            </div>
+
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+
+    <!-- Success section hidden until valid submission -->
+    <div id="successSection" class="success-box hidden">
+        <h2>Success!</h2>
+        <p>Your student login form was submitted successfully.</p>
+    </div>
+</div>
+
+<script>
+    // Get references to the form, form section, and success section.
+    const studentForm = document.getElementById('studentForm');
+    const formSection = document.getElementById('formSection');
+    const successSection = document.getElementById('successSection');
+
+    // Get references to all input fields.
+    const firstNameInput = document.getElementById('firstName');
+    const lastNameInput = document.getElementById('lastName');
+    const emailInput = document.getElementById('email');
+    const passwordInput = document.getElementById('password');
+    const studentIdInput = document.getElementById('studentId');
+
+    // Get references to each field's error message.
+    const firstNameError = document.getElementById('firstNameError');
+    const lastNameError = document.getElementById('lastNameError');
+    const emailError = document.getElementById('emailError');
+    const passwordError = document.getElementById('passwordError');
+    const studentIdError = document.getElementById('studentIdError');
+
+    // Helper function to show an error message for a field.
+    function showError(inputElement, errorElement) {
+        inputElement.classList.add('invalid');
+        errorElement.style.display = 'block';
+    }
+
+    // Helper function to hide an error message for a field.
+    function hideError(inputElement, errorElement) {
+        inputElement.classList.remove('invalid');
+        errorElement.style.display = 'none';
+    }
+
+    // Validate a name field.
+    // Accepts letters, spaces, apostrophes, and hyphens.
+    function validateName(value) {
+        const namePattern = /^[A-Za-z' -]{2,}$/;
+        return namePattern.test(value.trim());
+    }
+
+    // Validate email with a common email pattern.
+    function validateEmail(value) {
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        return emailPattern.test(value.trim());
+    }
+
+    // Validate password: must be at least 8 characters.
+    function validatePassword(value) {
+        return value.trim().length >= 8;
+    }
+
+    // Validate student ID: allow only digits, between 6 and 10 characters.
+    function validateStudentId(value) {
+        const studentIdPattern = /^\d{6,10}$/;
+        return studentIdPattern.test(value.trim());
+    }
+
+    // Reset all visible validation errors.
+    function clearErrors() {
+        hideError(firstNameInput, firstNameError);
+        hideError(lastNameInput, lastNameError);
+        hideError(emailInput, emailError);
+        hideError(passwordInput, passwordError);
+        hideError(studentIdInput, studentIdError);
+    }
+
+    // Listen for form submission.
+    studentForm.addEventListener('submit', function (event) {
+        // Prevent default submission so validation can run first.
+        event.preventDefault();
+
+        let isFormValid = true;
+
+        // Validate First Name.
+        if (!validateName(firstNameInput.value)) {
+            showError(firstNameInput, firstNameError);
+            isFormValid = false;
+        } else {
+            hideError(firstNameInput, firstNameError);
+        }
+
+        // Validate Last Name.
+        if (!validateName(lastNameInput.value)) {
+            showError(lastNameInput, lastNameError);
+            isFormValid = false;
+        } else {
+            hideError(lastNameInput, lastNameError);
+        }
+
+        // Validate Email.
+        if (!validateEmail(emailInput.value)) {
+            showError(emailInput, emailError);
+            isFormValid = false;
+        } else {
+            hideError(emailInput, emailError);
+        }
+
+        // Validate Password.
+        if (!validatePassword(passwordInput.value)) {
+            showError(passwordInput, passwordError);
+            isFormValid = false;
+        } else {
+            hideError(passwordInput, passwordError);
+        }
+
+        // Validate Student ID.
+        if (!validateStudentId(studentIdInput.value)) {
+            showError(studentIdInput, studentIdError);
+            isFormValid = false;
+        } else {
+            hideError(studentIdInput, studentIdError);
+        }
+
+        // If the form passes all validation checks:
+        if (isFormValid) {
+            // Clear all field values.
+            studentForm.reset();
+
+            // Hide all error messages.
+            clearErrors();
+
+            // Hide the form and show the success message.
+            formSection.classList.add('hidden');
+            successSection.classList.remove('hidden');
+        }
+    });
+</script>
+</body>
+</html>
